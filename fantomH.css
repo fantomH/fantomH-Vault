@@ -1,0 +1,95 @@
+/* [+] ------------------------------------------------------------------| INFO {{{
+
+# [/fantomH-Vault/fantomH.css]
+# author        : Pascal Malouin (https://github.com/fantomH)
+# created       : 2025-10-13 21:30:55 UTC
+# updated       : 2026-05-19 16:52:23 UTC
+# description   : Custom ccs.
+
+}}} */
+
+/* Blockquote */
+/* ref. https://css-tricks.com/examples/Blockquotes */
+
+blockquote {
+  font: 14px/22px normal helvetica, sans-serif;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  margin-left: 50px;
+  padding-left: 15px;
+  border-left: 3px solid #ccc;
+}
+
+/* pre */
+
+pre {
+  background-color: #222;
+  color: #f8f8f2;
+  padding: 0.75rem;
+  border-radius: 4px;
+  overflow: auto;
+}
+
+/* table */
+
+table {
+    width: 100%;
+    border-collapse: separate;   /* allows border-radius */
+    border-spacing: 0;           /* no gaps between cells */
+    border: 1px solid #ddd;      /* light outer border */
+    border-radius: 8px;          /* rounded corners */
+    overflow: hidden;            /* ensure radius clips rows */
+    font-size: 14px;
+}
+
+th, td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #eee; /* light row separators */
+    text-align: left;
+}
+
+tr:nth-child(even) {
+    background: #f9f9f9; /* zebra stripe */
+}
+
+tr:last-child td {
+    border-bottom: none; /* remove bottom border on last row */
+}
+
+
+/* Selection highliter */
+/* ref. https://css-tricks.com/almanac/selectors/s/selection/ */
+
+::-moz-selection { background: #FFD343; color: black;}
+::selection { background: #FFD343; color: black;}
+
+/* base64 images in text */
+
+.b64-in-text {
+  width: 32px;
+  padding-top: 0px;
+  padding-bottom: 32px;
+  outline: 0;
+  border: none;
+  /* background-color: #282828; */
+  background-repeat: no-repeat;
+}
+
+/* Make iframe responsive */
+/* ref. https://alistapart.com/article/creating-intrinsic-ratios-for-video */
+
+.iframe_wrapper {
+    border: 3px solid #232323;
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 */
+    padding-top: 25px;
+    height: 0;
+    }
+
+.iframe_wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    }

@@ -1,15 +1,42 @@
-/* [+] ------------------------------------------------------------------| INFO {{{
+/*
+┌────────────────────────────────────────────────────────────────────── INFO ─┐
+│ fantomH-Vault / fantomH CSS                                                 │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ [fantomH-Vault/fantomH.css]                                                 │
+│ Author      : Pascal Malouin (https://github.com/fantomH)                   │
+│ Created     : 2025-10-13 21:30:55 UTC                                       │
+│ Updated     : 2026-06-10 11:21:20 UTC                                       │
+│ Description : CSS                                                           │
+└─────────────────────────────────────────────────────────────────────────────┘
+*/
 
-# [/fantomH-Vault/fantomH.css]
-# author        : Pascal Malouin (https://github.com/fantomH)
-# created       : 2025-10-13 21:30:55 UTC
-# updated       : 2026-05-19 16:52:23 UTC
-# description   : Custom ccs.
+:root {
+    --fh-gray-100:  #f8f9fa;
+    --fh-gray-200:  #e9ecef;
+    --fh-gray-300:  #dee2e6;
+    --fh-gray-400:  #ced4da;
+    --fh-gray-500:  #adb5bd;
+    --fh-gray-600:  #6c757d;
+    --fh-gray-700:  #495057;
+    --fh-gray-800:  #343a40;
+    --fh-gray-900:  #212529;
+    --fh-primary:   #0d6efd; /* Blue */
+    --fh-secondary: #6c757d; /* Gray */
+    --fh-success:   #198754; /* Green */
+    --fh-danger:    #dc3545; /* Red */
+    --fh-warning:   #ffc107; /* Yellow */
+    --fh-info:      #0dcaf0; /* Cyan */
+    --fh-light:     #f8f9fa; /* Almost white */
+    --fh-dark:      var(--fh-gray-900); /* Almost black */
+    --fh-gutter-x:  1.5rem; /* horizontal spacing (gutter) */
+    --fh-parent-navbar-height: 56px;
+}
 
-}}} */
-
-/* Blockquote */
-/* ref. https://css-tricks.com/examples/Blockquotes */
+/*
+┌────────────────────────────────────────────────────────────── <blockquote> ─┐
+│ ref. <https://css-tricks.com/examples/Blockquotes>                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+*/
 
 blockquote {
   font: 14px/22px normal helvetica, sans-serif;
@@ -20,17 +47,75 @@ blockquote {
   border-left: 3px solid #ccc;
 }
 
-/* pre */
+/*
+┌──────────────────────────────────────────────────────────────────── header ─┐
+└─────────────────────────────────────────────────────────────────────────────┘
+*/
 
-pre {
-  background-color: #222;
-  color: #f8f8f2;
-  padding: 0.75rem;
-  border-radius: 4px;
-  overflow: auto;
+h1, h2, h3 {
+    margin-top: 10px;
 }
 
-/* table */
+/*
+┌───────────────────────────────────────────────────────────────────── <img> ─┐
+└─────────────────────────────────────────────────────────────────────────────┘
+*/
+
+/*
+┌─ [+] fh-responsive ─────────────────────────────────────────────────────────┐
+└─────────────────────────────────────────────────────────────────────────────┘
+*/
+img.fh-responsive {
+    max-width: 100%;
+    height: auto;
+}
+
+/*
+┌───────────────────────────────────────────────────────────────────── <nav> ─┐
+└─────────────────────────────────────────────────────────────────────────────┘
+*/
+
+.fh-main-navbar {
+    top: 0;
+    z-index: 1020;
+}
+
+.fh-sub-navbar {
+    top: var(--fh-parent-navbar-height, 56px);
+    z-index: 1019;
+}
+
+.navbar > .fh-container-fluid {
+    display: flex;
+    flex-wrap: inherit;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/*
+┌───────────────────────────────────────────────────────────────────── <pre> ─┐
+└─────────────────────────────────────────────────────────────────────────────┘
+*/
+
+pre {
+    background-color: #222;
+    color: #f8f8f2;
+    padding: 0.75rem;
+    border-radius: 4px;
+    overflow: auto;
+}
+
+/*
+┌─ [+] <pre> max-height helper ───────────────────────────────────────────────┐
+└─────────────────────────────────────────────────────────────────────────────┘
+*/
+pre.fh-h-500 { max-height: 500px; }
+
+
+/*
+┌─────────────────────────────────────────────────────────────────── <table> ─┐
+└─────────────────────────────────────────────────────────────────────────────┘
+*/
 
 table {
     width: 100%;
@@ -56,40 +141,185 @@ tr:last-child td {
     border-bottom: none; /* remove bottom border on last row */
 }
 
+/*
+┌──────────────────────────────────────────────────────────────────── custom ─┐
+└─────────────────────────────────────────────────────────────────────────────┘
+*/
 
-/* Selection highliter */
-/* ref. https://css-tricks.com/almanac/selectors/s/selection/ */
+/*
+┌─ [+] fh-box ────────────────────────────────────────────────────────────────┐
+│                                                                             │
+│ Intended for block-level containers:                                        │
+│                                                                             │
+│     <div class="fh-box">                                                    │
+│     <section class="fh-box">                                                │
+│     <article class="fh-box">                                                │
+│                                                                             │
+│ Not intended for inline elements such as:                                   │
+│                                                                             │
+│     <span class="fh-box">                                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+*/
 
-::-moz-selection { background: #FFD343; color: black;}
-::selection { background: #FFD343; color: black;}
-
-/* base64 images in text */
-
-.b64-in-text {
-  width: 32px;
-  padding-top: 0px;
-  padding-bottom: 32px;
-  outline: 0;
-  border: none;
-  /* background-color: #282828; */
-  background-repeat: no-repeat;
+.fh-box {
+    border-radius: .5rem;
+    padding: 1rem;
+    margin-bottom: 1rem;
 }
 
-/* Make iframe responsive */
-/* ref. https://alistapart.com/article/creating-intrinsic-ratios-for-video */
+.fh-box-dark {
+    border: 2px solid var(--fh-dark);
+}
 
-.iframe_wrapper {
+.fh-box-dark-subtle {
+    border: 1px solid var(--fh-dark);
+}
+
+.fh-box-light {
+    border: 2px solid var(--fh-gray-300);
+}
+
+.fh-box-light-subtle {
+    border: 1px solid var(--fh-gray-300);
+}
+
+.fh-box-success {
+    border: 2px solid var(--fh-success);
+}
+
+.fh-box-success-subtle {
+    border: 1px solid var(--fh-success);
+}
+
+.fh-box-danger {
+    border: 2px solid var(--fh-danger);
+}
+
+.fh-box-danger-subtle {
+    border: 1px solid var(--fh-danger);
+}
+
+.fh-box-secondary {
+    border: 2px solid var(--fh-secondary);
+}
+
+.fh-box-secondary-subtle {
+    border: 1px solid var(--fh-secondary);
+}
+
+/*
+┌─ [+] container-fluid ───────────────────────────────────────────────────────┐
+└─────────────────────────────────────────────────────────────────────────────┘
+*/
+
+.fh-container-fluid {
+    width: 100%;
+    padding-left: calc(var(--fh-gutter-x) * 0.5);
+    padding-right: calc(var(--fh-gutter-x) * 0.5);
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+}
+
+/*
+┌─ [+] inline b64 icon ───────────────────────────────────────────────────────┐
+│                                                                             │
+│ Class to insert an inline icon.                                             │
+│                                                                             │
+│ USAGE :                                                                     │
+│                                                                             │
+│ ```html                                                                     │
+│ <span class="fh-inline-b64-icon"                                            │
+│       style="background-image:url(data:image/png;base64,...)">              │
+│ </span>                                                                     │
+│ ```                                                                         │
+│                                                                             │
+│ The background-image can also be defined in a css block or file.            │
+│                                                                             │
+│ ```css                                                                      │
+│ .gmail {                                                                    │
+│     background-image: url("data:image/png;base64,...");                     │
+│ }                                                                           │
+│ ```                                                                         │
+│                                                                             │
+│ Then, be used in the html as <i class="fh-inline-b64-icon gmail"></i>.      │
+└─────────────────────────────────────────────────────────────────────────────┘
+*/
+
+.fh-inline-b64-icon {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    vertical-align: text-bottom;
+}
+
+/*
+.fh-b64-inline-icon {
+    width: 32px;
+    padding-top: 0px;
+    padding-bottom: 32px;
+    outline: 0;
+    border: none;
+    background-repeat: no-repeat;
+}
+*/
+
+/*
+┌─ [+] iframe wrapper─────────────────────────────────────────────────────────┐
+│                                                                             │
+│ Responsive iframe container (16:9).                                         │
+│ ref. <https://alistapart.com/article/creating-intrinsic-ratios-for-video>   │
+│                                                                             │
+│ USAGE:                                                                      │
+│                                                                             │
+│ ```html                                                                     │
+│ <div class="fh-iframe-wraper">                                              │
+│     <iframe src="..."></iframe>                                             │
+│ </div>                                                                      │
+│ ```                                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+*/
+
+.fh-iframe_wrapper {
     border: 3px solid #232323;
     position: relative;
     padding-bottom: 56.25%; /* 16:9 */
     padding-top: 25px;
     height: 0;
-    }
+}
 
-.iframe_wrapper iframe {
+.fh-iframe_wrapper iframe {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    }
+}
+
+/*
+┌─ [+] selection highliter ───────────────────────────────────────────────────┐
+│                                                                             │
+│ Styling for selection highliter.                                            │
+│ ref. <https://css-tricks.com/almanac/selectors/s/selection/>                │
+└─────────────────────────────────────────────────────────────────────────────┘
+*/
+
+::-moz-selection { background: #FFD343; color: black;}
+::selection { background: #FFD343; color: black;}
+
+/*
+┌───────────────────────────────────────────────────────────────────── Flask ─┐
+└─────────────────────────────────────────────────────────────────────────────┘
+*/
+
+.flash-container {
+    position: fixed;
+    bottom: 0px;
+    z-index: 9999;
+    width: 100%;
+}
